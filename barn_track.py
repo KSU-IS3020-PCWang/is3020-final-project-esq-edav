@@ -1,12 +1,16 @@
-# The Barn Track: Equine CARE, Check-Up & Maintenance Manager
+ # Name: Jontia Davis
+ # Course: IS 3020
+ # Project: The Barn Track - Equine Care, Check-up & Maintenance Manager
 
 
 import csv
 
 horses = []
 expenses = []
+# Load horse and expense records from CSV files
 
 def load_data():
+    """Read saved horse and expense records from CSV files into lists."""
     try:
         with open("data/horses.csv", mode="r", newline="") as file:
             reader = csv.DictReader(file)
@@ -23,8 +27,9 @@ def load_data():
     except FileNotFoundError:
         print("expenses.csv was not found.")
 
-
+# Save updated horse and expense lists back to CSV files
 def save_data():
+    """Write all current  horse and expense records back to CSV files."""
     horse_fields = ["name", "breed_workload", "medicine_notes", "last_checkup", "next_appointment"]
     with open("data/horses.csv", mode="w", newline="") as file:
         writer = csv.DictWriter(file, fieldnames=horse_fields)
@@ -36,13 +41,15 @@ def save_data():
         writer = csv.DictWriter(file, fieldnames=expense_fields)
         writer.writeheader()
         writer.writerows(expenses)
-
+# Display all horses in the barn
 def view_horses():
+    """Print every horse profile currently stored in the horses list."""
     print("\n--- All Horses ---")
     for horse in horses:
         print(horse["name"], "|", horse["breed_workload"], "| Meds:", horse["medicine_notes"], "| Last:", horse["last_checkup"], "| Next:", horse["next_appointment"])
-
+# Add a new horse record to the horses list
 def add_horse():
+    """Prompt for a new horse's details and add it to the horses list."""
     name = input("Horse name: ")
     breed = input("Breed/Workload: ")
     meds = input("Medicine notes: ")
@@ -56,8 +63,9 @@ def add_horse():
         "next_appointment": next_date
     })
     print(name, "added.")
-
+# Update checkup dates or medicine notes for an existing horse
 def update_care():
+    """Find a horse by name and update its checkup dates and medicine notes."""
     target = input("Enter horse name to update: ")
     for horse in horses:
         if horse["name"].lower() == target.lower():
@@ -67,8 +75,9 @@ def update_care():
             print("Care info updated.")
             return
         print("Horse not found.")
-
+# Record a new expense for a valid horse
 def add_expense():
+    """Prompt for expense details, validate dollar amount, and save it ."""
     name = input("Horse name: ")
     date = input("Date (YYYY-MM-DD): ")
     exp_type = input("Expense type (Vet, Farrier, Meds): ")
@@ -84,8 +93,9 @@ def add_expense():
         "amount": str(round(amount, 2)),
     })
     print("Expense added.")
-
+# View a single horse's profile and itemized expense history
 def view_one_horse():
+    """Display one horse's profile, past expenses, and total cost."""
     target = input("Enter horse name: ")
     found = False
     for horse in horses:
@@ -102,8 +112,9 @@ def view_one_horse():
             print(exp["date"], "|", exp["expense_type"], "| $" + exp["amount"])
             total = total + float(exp["amount"])
     print("Total Spent: $" + str(round(total, 2)))
-
+# List horses with upcoming appointments before a user-entered date
 def upcoming_appointments():
+    """Print horses whose next appointment is earlier that a given date."""
     cutoff = input("Show appointments before date (YYYY-MM-DD): ")
     found = False
     for horse in horses:
@@ -112,15 +123,17 @@ def upcoming_appointments():
              found = True
     if not found:
         print("No horses due before that date.")
-
+# Calculate total maintenance expenses across all horses
 def barn_total():
+    """Sum all recorded expense amounts across the entire barn."""
     total = 0
     for exp in expenses:
         total = total + float(exp["amount"])
     print("Total Barn Expenses: $" + str(round(total, 2)))
 
-
+# Run the main loop until the user saves and exits
 def main():
+    """Load data and run the interactive numbered menu until exit."""
     load_data()
     while True:
         print("\n=== The Barn Track ===")
